@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIVAL-ISBN — Sistem Validasi Digit Kontrol ISBN-13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark">DFA</span>
+      <span class="brand-name">SIVAL&#8209;ISBN</span>
+    </div>
+    <div class="topbar-meta">
+      Studi kasus UAS &middot; Teori Bahasa &amp; Otomata<br>
+      Mesin: Deterministic Finite Automata
+    </div>
+  </div>
+
+  <div class="intro">
+    <p class="eyebrow">Sistem Verifikasi Bibliografi</p>
+    <h1>Validasi digit kontrol nomor ISBN&#8209;13</h1>
+    <p class="sub">Setiap nomor ISBN&#8209;13 diproses karakter demi karakter oleh sebuah DFA. State mesin menyimpan sisa bagi berjalan (modulo 10) dari jumlah digit terbobot; nomor diterima hanya jika mesin berhenti pada state akhir dengan sisa bagi nol.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-value">31.246</div>
+      <div class="stat-label">Total ISBN pada dataset sumber (books.csv, Kaggle)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">31.011</div>
+      <div class="stat-label">Lolos checksum DFA (99,2%)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">235</div>
+      <div class="stat-label">Ditolak mesin — anomali data (0,8%)</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label class="field-label" for="isbn">Input &mdash; nomor ISBN&#8209;13</label>
+    <input type="text" id="isbn" placeholder="contoh: 9788417347000" autocomplete="off" spellcheck="false" maxlength="13">
+
+    <div class="sample-row">
+      <label class="field-label" for="sampleSelect">Muat dari dataset (judul buku asli)</label>
+      <select id="sampleSelect"></select>
+    </div>
+  </div>
+
+  <div class="panel">
+    <label class="field-label">Jejak eksekusi mesin</label>
+    <table class="trace-table" id="traceTable">
+      <thead>
+        <tr><th>Pos</th><th>Digit</th><th>Bobot</th><th>Kontribusi</th><th>State (Σ mod 10)</th></tr>
+      </thead>
+      <tbody id="traceBody">
+        <tr><td colspan="5"><span class="empty-note">Belum ada input — masukkan nomor ISBN di atas.</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <div class="result-row">
+      <span class="result-formula" id="resultFormula">&Sigma;(digit&#8320; &times; bobot&#8320;) mod 10 = &mdash;</span>
+      <span class="status-pill idle" id="statusPill"><i class="status-dot"></i>MENUNGGU INPUT</span>
+    </div>
+  </div>
+
+  <footer>
+    Bobot posisi ganjil &times;1, posisi genap &times;3, mengikuti standar checksum ISBN&#8209;13/EAN&#8209;13.
+    Validasi dijalankan pada server (Flask) melalui modul <code>dfa.py</code>. Data uji: dataset buku publik dari Kaggle.
+  </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
